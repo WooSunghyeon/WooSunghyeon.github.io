@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Sunghyeon Woo, AI researcher at NAVER Cloud and Ph.D. in Artificial Intelligence from Seoul National University. Research on efficient LLM training and inference.">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Sunghyeon Woo · AI Researcher</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="index.html">Sunghyeon Woo</a>
+  <nav aria-label="Main navigation">
+    <a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#patents">Patents</a><a href="#talks">Talks</a>
+    <a href="assets/Sunghyeon_Woo_CV.pdf" class="nav-cv">CV ↗</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="eyebrow">AI Researcher · NAVER Cloud</p>
+      <h1 id="name">Sunghyeon Woo</h1>
+      <p class="credential"><strong>Ph.D. in Artificial Intelligence</strong> <span>Seoul National University</span></p>
+      <p class="intro">I work on efficient training and inference for large language models. My research spans shared KV caches, disaggregated serving, and the memory costs of fine-tuning.</p>
+      <div class="links"><a class="primary" href="assets/Sunghyeon_Woo_CV.pdf">Curriculum vitae ↗</a><a href="#open-source">Open source</a><a href="https://openreview.net/profile?id=~Sunghyeon_Woo1" target="_blank" rel="noopener noreferrer">OpenReview</a> <a href="https://www.linkedin.com/in/sunghyeon-woo-4695392a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+    <aside class="focus" aria-labelledby="focus">
+      <h2 id="focus">Research interests</h2>
+      <a href="#work-icarus">Multi-Model Serving →</a>
+      <a href="#work-dropbp">Training Efficiency →</a>
+      <a href="#work-paca">Parameter-Efficient Fine-Tuning →</a>
+      <a href="#work-hifc">Flash-Based Memory Systems →</a>
+    </aside>
+  </section>
+  <section class="section" id="research">
+    <h2>Selected research</h2><div class="features"><article id="work-icarus" class="feature">
+  <header>
+    <p class="topic">Multi-Model Serving</p>
+    <h3>ICaRus: Identical Cache Reuse for Efficient Multi-Model Inference</h3>
+  <p class="byline"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Jaeeun Kil</span>, et al. <span class="venue">· ICLR 2026</span></p>
+  </header>
+  <figure class="thumb">
+    <a href="assets/icarus-figure.webp" target="_blank" rel="noopener" aria-label="Open full-size ICaRus figure">
+      <img src="assets/icarus-figure.webp" alt="Figure 1a from ICaRus comparing redundant prefill with an identical shared KV cache" loading="lazy">
+    </a>
+  </figure>
+  <p class="summary">Task-specialized variants of a shared base model reuse an identical KV cache across all layers. In the eight-model evaluation, ICaRus delivered up to 3.8× the baseline throughput.</p>
+  <div class="feature-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/37f6be32f832caf0f7980469fb06165b-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div>
+</article><article id="work-dropbp" class="feature">
+  <header>
+    <p class="topic">Training Efficiency</p>
+    <h3>DropBP: Accelerating Fine-Tuning of Large Language Models by Dropping Backward Propagation</h3>
+  <p class="byline"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Baeseong Park</span>, et al. <span class="venue">· NeurIPS 2024</span></p>
+  </header>
+  <figure class="thumb">
+    <a href="assets/dropbp-figure.webp" target="_blank" rel="noopener" aria-label="Open full-size DropBP figure">
+      <img src="assets/dropbp-figure.webp" alt="Figure 3 from DropBP showing which branches may be skipped during backpropagation" loading="lazy">
+    </a>
+  </figure>
+  <p class="summary">Drops backward paths according to layer sensitivity to save activation memory and compute. The paper reports 44% shorter fine-tuning time at comparable accuracy.</p>
+  <div class="feature-links"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/240225294cdd2c9b692c2519d3278a08-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div>
+</article><article id="work-paca" class="feature">
+  <header>
+    <p class="topic">Parameter-Efficient Fine-Tuning</p>
+    <h3>PaCA: Partial Connection Adaptation for Efficient Fine-Tuning</h3>
+  <p class="byline"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Sol Namkung</span>, et al. <span class="venue">· ICLR 2025</span></p>
+  </header>
+  <figure class="thumb">
+    <a href="assets/paca-figure.webp" target="_blank" rel="noopener" aria-label="Open full-size PaCA figure">
+      <img src="assets/paca-figure.webp" alt="Figure 1 from PaCA showing the partial connections selected for fine-tuning" loading="lazy">
+    </a>
+  </figure>
+  <p class="summary">Updates a subset of pretrained connections. Compared with LoRA in the paper, PaCA reduced training time by 22% and total memory by 16% at comparable accuracy.</p>
+  <div class="feature-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6b4fd4a4607f57fe65b5e276bdb17ed1-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Read paper ↗</a> <a href="https://huggingface.co/docs/peft/v0.22.0/en/package_reference/paca" target="_blank" rel="noopener noreferrer">Hugging Face PEFT v0.22.0 ↗</a></div>
+</article><article id="work-hifc" class="feature">
+  <header>
+    <p class="topic">Flash-Based Memory Systems</p>
+    <h3>HiFC: High-efficiency Flash-based KV Cache Swapping for Scaling LLM Inference</h3>
+  <p class="byline"><span class="author">Inho Jeong</span>, <span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Sol Namkung</span>, <span class="author">Dongsuk Jeon</span> <span class="venue">· NeurIPS 2025</span></p>
+  </header>
+  <figure class="thumb">
+    <a href="assets/hifc-figure.webp" target="_blank" rel="noopener" aria-label="Open full-size HiFC figure">
+      <img src="assets/hifc-figure.webp" alt="Figure 2 from HiFC showing the KV block manager and direct SSD-to-GPU swapping path" loading="lazy">
+    </a>
+  </figure>
+  <p class="summary">Moves long-context KV pages directly between a pSLC NVMe SSD and the GPU, keeping throughput comparable to DRAM-based swapping in the reported tests.</p>
+  <div class="feature-links"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/4431224d3762aa655f0aee4eaf04ff16-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div>
+</article></div>
+  </section>
+  <section class="section bio-grid" id="experience">
+    <div>
+      <h2>Professional experience</h2>
+      <article class="position">
+      <div class="position-heading">
+        <div><h3>Research Engineer</h3><p class="position-company">NAVER Cloud</p></div>
+        <p class="position-period">Mar 2025 – Present</p>
+      </div>
+      <dl class="work-details"><div><dt>HyperCLOVA X training</dt><dd>Designed GPU attention-kernel changes and benchmarked pretraining throughput across model sizes.</dd></div><div><dt>Advertising LLM inference</dt><dd>Redesigned structured generation to reduce decoding work and tested latency and output quality on advertising workloads.</dd></div><div><dt>Multi-model LLM serving</dt><dd>Co-first-authored ICaRus (ICLR 2026) and implemented cache-sharing prototypes in vLLM. Developed shared prefill and decode approaches in PrefillShare and SUN.</dd></div><div><dt>Multi-adapter serving</dt><dd>Implemented and benchmarked vLLM serving paths for multiple fine-tuned adapters, measuring first-token and per-token latency.</dd></div><div><dt>Speculative drafter training</dt><dd>Corresponding author of SpecZip, a manuscript on compressing cached model activations for offline drafter training.</dd></div><div><dt>Serving diagnostics</dt><dd>Built tool execution and evidence checks for an internal LLM support assistant and curated a benchmark from real serving issues.</dd></div><div><dt>Training profiling</dt><dd>Co-presented practical LLM training profiling at NAVER Engineering Day and shared profiling notes with colleagues.</dd></div></dl>
+    </article><article class="position">
+      <div class="position-heading">
+        <div><h3>Research Intern</h3><p class="position-company">NAVER Cloud</p></div>
+        <p class="position-period">Sep 2023 – Feb 2024</p>
+      </div>
+      <dl class="work-details"><div><dt>Efficient fine-tuning</dt><dd>Co-developed DropBP to reduce activation memory and backward-pass compute, and benchmarked it on NVIDIA A100 and Intel Gaudi2.</dd></div></dl>
+    </article>
+    </div>
+    <div class="career-sidebar">
+      <section aria-labelledby="education-heading"><h2 id="education-heading">Education</h2><article class="entry"><p class="date">Mar 2023 – Feb 2025</p><div><h3>Ph.D., Interdisciplinary Program in Artificial Intelligence</h3><p>Seoul National University · Advised by Dongsuk Jeon</p>
+        <p class="degree-award">Best Doctoral Dissertation Award · 2025</p></div></article><article class="entry"><p class="date">Mar 2020 – Feb 2023</p><div><h3>M.S., Convergence Science and Technology</h3><p>Seoul National University</p></div></article><article class="entry"><p class="date">Mar 2013 – Aug 2020</p><div><h3>B.S., Physics and Electrical &amp; Computer Engineering</h3><p>Seoul National University</p></div></article></section>
+      <section id="open-source" aria-labelledby="open-source-heading">
+        <h2 id="open-source-heading">Open source</h2>
+        <article class="open-source-entry">
+          <p class="venue">PEFT v0.22.0</p>
+          <h3>Hugging Face PEFT · PaCA</h3>
+          <p>Added PaCA as a supported fine-tuning method, including the implementation, tests, and user documentation.</p>
+          <div class="open-source-links"><a href="https://github.com/huggingface/peft/pull/3927" target="_blank" rel="noopener noreferrer">Merged PR #3927 ↗</a> <a href="https://github.com/huggingface/peft/releases/tag/v0.22.0" target="_blank" rel="noopener noreferrer">Release notes ↗</a></div>
+        </article>
+      </section>
+    </div>
+  </section>
+  <section class="section" id="publications">
+    <h2>Publications</h2><ol class="pub-list" aria-label="Conference publications"><li id="pub-icarus" class="pub">
+  <div class="venue">ICLR 2026</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/37f6be32f832caf0f7980469fb06165b-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">ICaRus: Identical Cache Reuse for Efficient Multi-Model Inference</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Jaeeun Kil<sup>*</sup></span>, <span class="author">Hoseung Kim</span>, <span class="author">Minsub Kim</span>, <span class="author">Joonghoon Kim</span>, <span class="author">Ahreum Seo</span>, <span class="author">Sungjae Lee</span>, <span class="author">Minjung Jo</span>, <span class="author">Jiwon Ryu</span>, <span class="author">Baeseong Park</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/37f6be32f832caf0f7980469fb06165b-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-rapa" class="pub">
+  <div class="venue">EMNLP 2026</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-main.2360/" target="_blank" rel="noopener noreferrer">RAPA: Recursively Aligned Pathway Adaptation of Large Language Models</a></h3><p class="authors"><span class="author">Sol Namkung<sup>*</sup></span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Inho Jeong</span>, <span class="author">Dongsuk Jeon</span></p></div>
+  <a href="https://aclanthology.org/2026.emnlp-main.2360/" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-hifc" class="pub">
+  <div class="venue">NeurIPS 2025</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/4431224d3762aa655f0aee4eaf04ff16-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">HiFC: High-efficiency Flash-based KV Cache Swapping for Scaling LLM Inference</a></h3><p class="authors"><span class="author">Inho Jeong<sup>*</sup></span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Sol Namkung</span>, <span class="author">Dongsuk Jeon<sup>†</sup></span></p></div>
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/4431224d3762aa655f0aee4eaf04ff16-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-paca" class="pub">
+  <div class="venue">ICLR 2025</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6b4fd4a4607f57fe65b5e276bdb17ed1-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">PaCA: Partial Connection Adaptation for Efficient Fine-Tuning</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Sol Namkung</span>, <span class="author">Sunwoo Lee</span>, <span class="author">Inho Jeong</span>, <span class="author">Beomseok Kim</span>, <span class="author">Dongsuk Jeon</span></p></div>
+  <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/6b4fd4a4607f57fe65b5e276bdb17ed1-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-dropbp" class="pub">
+  <div class="venue">NeurIPS 2024</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/240225294cdd2c9b692c2519d3278a08-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">DropBP: Accelerating Fine-Tuning of Large Language Models by Dropping Backward Propagation</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Baeseong Park<sup>*</sup></span>, <span class="author">Byeongwook Kim</span>, <span class="author">Minjung Jo</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsuk Jeon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/240225294cdd2c9b692c2519d3278a08-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-alam" class="pub">
+  <div class="venue">ICLR 2024</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/18abbeef8cfe9203fdf9053c9c4fe191-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">ALAM: Averaged Low-Precision Activation for Memory-Efficient Training of Transformer Models</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Sunwoo Lee</span>, <span class="author">Dongsuk Jeon</span></p></div>
+  <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/18abbeef8cfe9203fdf9053c9c4fe191-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-aux" class="pub">
+  <div class="venue">ICLR 2023</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://openreview.net/forum?id=YgC62m4CY3r" target="_blank" rel="noopener noreferrer">Learning with Auxiliary Activation for Memory-Efficient Training</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Dongsuk Jeon</span></p></div>
+  <a href="https://openreview.net/forum?id=YgC62m4CY3r" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-asap" class="pub">
+  <div class="venue">NeurIPS 2021</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2021/hash/f80ebff16ccaa9b48a0224d7c489cef4-Abstract.html" target="_blank" rel="noopener noreferrer">Activation Sharing with Asymmetric Paths Solves Weight Transport Problem without Bidirectional Connection</a></h3><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Jeongwoo Park</span>, <span class="author">Jiwoo Hong</span>, <span class="author">Dongsuk Jeon</span></p></div>
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2021/hash/f80ebff16ccaa9b48a0224d7c489cef4-Abstract.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-affine" class="pub">
+  <div class="venue">ICML 2026</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.mlr.press/v306/bae26d.html" target="_blank" rel="noopener noreferrer">Affine-Scaled Attention: Towards Flexible and Stable Transformer Attention</a></h3><p class="authors"><span class="author">Jeongin Bae</span>, <span class="author">Baeseong Park</span>, <span class="author">Gunho Park</span>, <span class="author">Minsub Kim</span>, <span class="author">Joonhyung Lee</span>, <span class="author">Junhee Yoo</span>, <span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Jiwon Ryu</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://proceedings.mlr.press/v306/bae26d.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-selfjudge" class="pub">
+  <div class="venue">ICML 2026</div>
+  <div class="pub-content"><h3 class="pub-title"><a href="https://proceedings.mlr.press/v306/yoon26d.html" target="_blank" rel="noopener noreferrer">SelfJudge: Faster Speculative Decoding via Self-Supervised Judge Verification</a></h3><p class="authors"><span class="author">Kanghoon Yoon</span>, <span class="author">Minsub Kim</span>, <span class="author">Sungjae Lee</span>, <span class="author">Joonhyung Lee</span>, <span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Yeonjun In</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Chanyoung Park</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://proceedings.mlr.press/v306/yoon26d.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li></ol>
+    <h3 class="publication-group" id="submitted-manuscripts">Submitted manuscripts</h3>
+    <ol class="pub-list" aria-labelledby="submitted-manuscripts"><li id="pub-speczip" class="pub">
+  <div class="venue">Submitted<span>(MLSys 2027)</span></div>
+  <div class="pub-content"><h4 class="pub-title">SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches</h4><p class="authors"><span class="author">Minsub Kim<sup>*</sup></span>, <span class="author">Jaeeun Kil<sup>*</sup></span>, <span class="author">Sungjae Lee</span>, <span class="author">Jiwon Ryu</span>, <span class="author">Jeongtae Lee</span>, <span class="author">Hanbae Seo</span>, <span class="author">Hoseung Kim</span>, <span class="author">Sunghwan Shim</span>, <span class="author">Jaegwang Lee</span>, <span class="author">Hyunjoon Jeong</span>, <span class="author">Junhee Yoo</span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>†</sup></span></p></div>
+</li><li id="pub-pondera" class="pub">
+  <div class="venue">Submitted<span>(MLSys 2027)</span></div>
+  <div class="pub-content"><h4 class="pub-title">Pondera: Fair and Efficient Scheduling for Heterogeneous Agentic Workloads</h4><p class="authors"><span class="author">Hyunjoon Jeong</span>, <span class="author">Jeongtae Lee</span>, <span class="author">Minsub Kim</span>, <span class="author">Hanbae Seo</span>, <span class="author">Hoseung Kim</span>, <span class="author">Jaeeun Kil</span>, <span class="author">Jaegwang Lee</span>, <span class="author">Jiwon Ryu</span>, <span class="author">Junhee Yoo</span>, <span class="author">Sunghwan Shim</span>, <span class="author">Sungjae Lee</span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>†</sup></span></p></div>
+</li><li id="pub-invisible" class="pub">
+  <div class="venue">Submitted<span>(ICLR 2027)</span></div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://openreview.net/pdf?id=eLUJLZDg84" target="_blank" rel="noopener noreferrer">InvisibleLoRA: Fast Multi-LoRA Serving Without Per-Token LoRA Decoding</a></h4><p class="authors"><span class="author">Jaegwang Lee</span>, <span class="author">Jaeeun Kil</span>, <span class="author">Hoseung Kim</span>, <span class="author">Junhee Yoo</span>, <span class="author">Minsub Kim</span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>†</sup></span></p></div>
+  <a href="https://openreview.net/pdf?id=eLUJLZDg84" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-panorama" class="pub">
+  <div class="venue">Submitted<span>(ICLR 2027)</span></div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://openreview.net/pdf?id=4a3EoxMBfA" target="_blank" rel="noopener noreferrer">PANORAMA: Cross-Model KV Sharing via Contextual Recomputation</a></h4><p class="authors"><span class="author">Jaeeun Kil</span>, <span class="author">Minsub Kim</span>, <span class="author">Hyunjoon Jeong</span>, <span class="author">Jaegwang Lee</span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>†</sup></span></p></div>
+  <a href="https://openreview.net/pdf?id=4a3EoxMBfA" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-tessa" class="pub">
+  <div class="venue">Submitted<span>(ICLR 2027)</span></div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://openreview.net/pdf?id=NM7KnMSNsn" target="_blank" rel="noopener noreferrer">TESSA: Rethinking LoRA for Efficient Multi-Adapter Serving</a></h4><p class="authors"><span class="author">Sunghwan Shim</span>, <span class="author">Sungjae Lee</span>, <span class="author">Hanbae Seo</span>, <span class="author">Jeongtae Lee</span>, <span class="author">Minsub Kim</span>, <span class="author"><strong>Sunghyeon Woo</strong><sup>†</sup></span></p></div>
+  <a href="https://openreview.net/pdf?id=NM7KnMSNsn" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li></ol>
+    <h3 class="publication-group" id="preprints">Preprints</h3>
+    <ol class="pub-list" aria-labelledby="preprints"><li id="pub-sun" class="pub">
+  <div class="venue">arXiv · 2026</div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://arxiv.org/abs/2603.02599" target="_blank" rel="noopener noreferrer">SUN: Shared Use of Next-token Prediction for Efficient Multi-LLM Disaggregated Serving</a></h4><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Ahreum Seo<sup>*</sup></span>, <span class="author">Jaegwang Lee</span>, <span class="author">Jaeeun Kil</span>, <span class="author">Hanbae Seo</span>, <span class="author">Joonghoon Kim</span>, <span class="author">Baeseong Park</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://arxiv.org/abs/2603.02599" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-prefillshare" class="pub">
+  <div class="venue">arXiv · 2026</div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://arxiv.org/abs/2602.12029" target="_blank" rel="noopener noreferrer">PrefillShare: A Shared Prefill Module for KV Reuse in Multi-LLM Disaggregated Serving</a></h4><p class="authors"><span class="author"><strong>Sunghyeon Woo</strong><sup>*</sup></span>, <span class="author">Hoseung Kim<sup>*</sup></span>, <span class="author">Sunghwan Shim</span>, <span class="author">Minjung Jo</span>, <span class="author">Hyunjoon Jeong</span>, <span class="author">Jeongtae Lee</span>, <span class="author">Joonghoon Kim</span>, <span class="author">Sungjae Lee</span>, <span class="author">Jiwon Ryu</span>, <span class="author">Baeseong Park</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://arxiv.org/abs/2602.12029" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-carryover" class="pub">
+  <div class="venue">arXiv · 2026</div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://arxiv.org/abs/2609.14717" target="_blank" rel="noopener noreferrer">Carryover Drafting: Recycling Rejected States for Speculative Decoding</a></h4><p class="authors"><span class="author">Jahyun Koo</span>, <span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Jaeeun Kil</span>, <span class="author">Jeongtae Lee</span>, <span class="author">Sungjae Lee</span>, <span class="author">Kyomin Jung</span>, <span class="author">Minsub Kim</span></p></div>
+  <a href="https://arxiv.org/abs/2609.14717" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li><li id="pub-dropout" class="pub">
+  <div class="venue">arXiv · 2026</div>
+  <div class="pub-content"><h4 class="pub-title"><a href="https://arxiv.org/abs/2603.03333" target="_blank" rel="noopener noreferrer">Training-free Dropout Sampling for Semantic Token Acceptance in Speculative Decoding</a></h4><p class="authors"><span class="author">Jeongtae Lee</span>, <span class="author">Minjung Jo</span>, <span class="author">Hyunjoon Jeong</span>, <span class="author">Gunho Park</span>, <span class="author"><strong>Sunghyeon Woo</strong></span>, <span class="author">Joonghoon Kim</span>, <span class="author">Se Jung Kwon</span>, <span class="author">Dongsoo Lee</span></p></div>
+  <a href="https://arxiv.org/abs/2603.03333" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+</li></ol>
+    <p class="legend">* Equal contribution. † Corresponding author.</p>
+  </section>
+  <section class="section" id="patents" aria-labelledby="patents-heading">
+    <h2 id="patents-heading">Patents</h2>
+    <ul class="pub-list"><li class="pub patent">
+  <div class="venue">Granted in Korea<span>2026</span></div>
+  <div class="pub-content">
+    <h3 class="pub-title">Neural Network Training Through Asymmetric Paths and Activation Sharing</h3>
+    <p class="record-context">Co-inventor · Korea Institute of Science and Technology and Seoul National University R&amp;DB Foundation</p>
+    <ul class="patent-records" aria-label="Patent documents"><li><a href="https://doi.org/10.8080/1020220043944" target="_blank" rel="noopener noreferrer">KR 10-2976844</a></li></ul>
+  </div>
+</li><li class="pub patent">
+  <div class="venue">Granted in Korea<span>2024</span></div>
+  <div class="pub-content">
+    <h3 class="pub-title">Apparatus and Method for Learning Deep Neural Network</h3>
+    <p class="record-context">Co-inventor · Seoul National University R&amp;DB Foundation</p>
+    <ul class="patent-records" aria-label="Patent documents"><li><a href="https://doi.org/10.8080/1020230142792" target="_blank" rel="noopener noreferrer">KR 10-2698072</a></li></ul>
+  </div>
+</li><li class="pub patent">
+  <div class="venue">Published application<span>2025</span></div>
+  <div class="pub-content">
+    <h3 class="pub-title">Activation Compression for Artificial Neural Network Training</h3>
+    <p class="record-context">Co-inventor · Seoul National University R&amp;DB Foundation</p>
+    <ul class="patent-records" aria-label="Patent documents"><li><a href="https://doi.org/10.8080/1020240079620" target="_blank" rel="noopener noreferrer">KR20250178469A (10-2024-0079620)</a></li><li><a href="https://patents.google.com/patent/WO2025263707A1/ko" target="_blank" rel="noopener noreferrer">WO2025263707A1</a></li><li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20250390725" target="_blank" rel="noopener noreferrer">US20250390725A1</a></li></ul>
+  </div>
+</li></ul>
+  </section>
+  <section class="section" id="talks" aria-labelledby="talks-heading">
+    <h2 id="talks-heading">Selected talks</h2>
+    <ul class="pub-list"><li class="pub">
+  <div class="venue">2026</div>
+  <div class="pub-content"><h3 class="pub-title">NAVER Cloud–SK hynix CXL Technology Workshop</h3><p class="record-context">Co-presented on memory systems for agentic LLM serving</p></div>
+</li><li class="pub">
+  <div class="venue">2024</div>
+  <div class="pub-content"><h3 class="pub-title">Korea Computer Congress (KCC 2024)</h3><p class="record-context">Invited by NAVER Cloud</p></div>
+</li><li class="pub">
+  <div class="venue">2023</div>
+  <div class="pub-content"><h3 class="pub-title">AIaaS Presentation</h3><p class="record-context">Invited by Samsung DS Innovation Center</p></div>
+</li><li class="pub">
+  <div class="venue">2023</div>
+  <div class="pub-content"><h3 class="pub-title">LG AI Research TechTalk</h3><p class="record-context">Invited talk</p></div>
+</li><li class="pub">
+  <div class="venue">2023</div>
+  <div class="pub-content"><h3 class="pub-title">CJ Logistics TechTalk</h3><p class="record-context">Invited talk</p></div>
+</li><li class="pub">
+  <div class="venue">2023</div>
+  <div class="pub-content"><h3 class="pub-title">Seoul National University AI Retreat</h3><p class="record-context">Oral presentation</p></div>
+</li><li class="pub">
+  <div class="venue">2022</div>
+  <div class="pub-content"><h3 class="pub-title">Activation Sharing with Asymmetric Paths Solves Weight Transport Problem without Bidirectional Connection</h3><p class="record-context">NeurIPS 2021 Review Seminar · EIRIC</p></div>
+</li></ul>
+  </section>
+</main>
+<footer><div class="wrap"><p>Sunghyeon Woo</p><div><a href="https://openreview.net/profile?id=~Sunghyeon_Woo1" target="_blank" rel="noopener noreferrer">OpenReview</a> <a href="https://www.linkedin.com/in/sunghyeon-woo-4695392a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
+</body>
+</html>
